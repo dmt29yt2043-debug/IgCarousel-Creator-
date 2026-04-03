@@ -9,6 +9,10 @@ interface Props {
   onRemove: () => void; onToggleVisibility: () => void; onMove: (direction: 'up' | 'down') => void; onExport: () => void;
 }
 
+function wrapWord(text: string, color: 'purple' | 'cyan'): string {
+  return `{${color}:${text}}`;
+}
+
 export const SlideEditor: React.FC<Props> = ({ slide, index, totalSlides, onUpdate, onDuplicate, onClear, onRemove, onToggleVisibility, onMove, onExport }) => {
   const handleImageUpload = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]; if (!file) return;
@@ -16,6 +20,26 @@ export const SlideEditor: React.FC<Props> = ({ slide, index, totalSlides, onUpda
     reader.onload = () => onUpdate({ image: reader.result as string });
     reader.readAsDataURL(file);
   }, [onUpdate]);
+
+  const textareaRef = React.useRef<HTMLTextAreaElement>(null);
+
+  const handleColorWrap = useCallback((color: 'purple' | 'cyan') => {
+    const el = textareaRef.current;
+    if (!el) return;
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+    const text = slide.text;
+    if (start === end) return; // nothing selected
+    const selected = text.slice(start, end);
+    const wrapped = wrapWord(selected, color);
+    const newText = text.slice(0, start) + wrapped + text.slice(end);
+    onUpdate({ text: newText });
+    // restore cursor after React re-render
+    setTimeout(() => {
+      el.focus();
+      el.setSelectionRange(start, start + wrapped.length);
+    }, 0);
+  }, [slide.text, onUpdate]);
 
   return (
     <div className={`slide-editor ${!slide.visible ? 'slide-editor--hidden' : ''}`}>
@@ -33,7 +57,17 @@ export const SlideEditor: React.FC<Props> = ({ slide, index, totalSlides, onUpda
       <div className="slide-editor__body">
         <div className="field">
           <label>Text <span className="char-count">{countVisibleChars(slide.text)} chars</span></label>
-          <textarea value={slide.text} onChange={(e) => onUpdate({ text: e.target.value })} placeholder="Enter slide text..." rows={4} />
+          <textarea ref={textareaRef} value={slide.text} onChange={(e) => onUpdate({ text: e.target.value })}
+            placeholder="Enter slide text..." rows={4} />
+          <div className="color-buttons">
+            <button className="color-btn color-btn--cyan" onClick={() => handleColorWrap('cyan')} title="Wrap selected text in cyan">
+              <span className="color-dot" style={{ background: '#15F4EE' }}></span> Cyan
+            </button>
+            <button className="color-btn color-btn--purple" onClick={() => handleColorWrap('purple')} title="Wrap selected text in purple">
+              <span className="color-dot" style={{ background: '#E17BF3' }}></span> Purple
+            </button>
+            <span className="color-hint">Select text, then click color</span>
+          </div>
         </div>
         <div className="field">
           <label>Image</label>
