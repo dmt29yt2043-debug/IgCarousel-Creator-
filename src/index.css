@@ -1,25 +1,72 @@
-@import url('https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Inter:wght@400;500;600;700&display=swap');
 
 @font-face {
   font-family: 'Soyuz Grotesk';
-  src: url('/fonts/SoyuzGrotesk-Bold.woff2') format('woff2');
-  font-weight: 700; font-style: normal; font-display: swap;
+  src: url('/fonts/SoyuzGrotesk-Bold.woff2') format('woff2'),
+       url('/fonts/SoyuzGrotesk-Bold.woff') format('woff'),
+       url('/fonts/SoyuzGrotesk-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
+
 @font-face {
   font-family: 'Soyuz Grotesk';
-  src: url('/fonts/SoyuzGrotesk-Regular.woff2') format('woff2');
-  font-weight: 400; font-style: normal; font-display: swap;
+  src: url('/fonts/SoyuzGrotesk-Regular.woff2') format('woff2'),
+       url('/fonts/SoyuzGrotesk-Regular.woff') format('woff'),
+       url('/fonts/SoyuzGrotesk-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-primary: #f0f0f3;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f7f7f9;
+  --bg-hover: #ededf0;
+  --border-light: #e2e2e6;
+  --border-focus: #7b61ff;
+  --text-primary: #0d0d0d;
+  --text-secondary: #6b6b78;
+  --text-tertiary: #9b9baa;
+  --accent: #7b61ff;
+  --accent-hover: #6b4fe0;
+  --accent-light: #ede8ff;
+  --green: #00c853;
+  --green-hover: #00b248;
+  --orange: #ff8f00;
+  --orange-hover: #e68200;
+  --red: #ff4444;
+  --red-light: #ffe5e5;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-lg: 0 4px 24px rgba(0,0,0,0.10);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --transition: 0.15s ease;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body, #root { height: 100%; width: 100%; overflow: hidden; }
+html, body, #root { height: 100%; width: 100%; }
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #f5f5f7; color: #1d1d1f;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 13px;
 }
 
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #eee; }
-::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #aaa; }
+
+button, select, input, textarea { font-family: inherit; transition: all var(--transition); }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 1px;
+}

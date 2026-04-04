@@ -1,0 +1,54 @@
+.image-library { display: flex; flex-direction: column; gap: 10px; }
+.image-library h3 {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-tertiary);
+  font-weight: 600; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--border-light);
+}
+.il-drop-zone {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 16px; border: 2px dashed var(--border-light); border-radius: var(--radius-md);
+  cursor: pointer; transition: all var(--transition); background: var(--bg-tertiary);
+  color: var(--text-secondary); font-size: 12px; font-weight: 500;
+}
+.il-drop-zone:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.il-drop-zone--active { border-color: var(--accent); color: var(--accent); background: var(--accent-light); border-style: solid; }
+.il-thumbs { display: flex; flex-wrap: wrap; gap: 6px; }
+.il-thumb {
+  width: 52px; height: 52px; border-radius: var(--radius-sm); overflow: hidden;
+  position: relative; cursor: grab; border: 2px solid transparent; transition: all 0.1s ease;
+}
+.il-thumb:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.il-thumb--dragging { opacity: 0.4; }
+.il-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.il-thumb-remove {
+  position: absolute; top: -2px; right: -2px; width: 18px; height: 18px; border-radius: 50%;
+  background: rgba(0,0,0,0.6); color: #fff; border: none; font-size: 12px; cursor: pointer;
+  display: none; align-items: center; justify-content: center; line-height: 1;
+  transition: background var(--transition);
+}
+.il-thumb:hover .il-thumb-remove { display: flex; }
+.il-thumb-remove:hover { background: var(--red); }
+.il-actions { display: flex; gap: 6px; }
+.il-actions .gs-btn { flex: 1; font-size: 11px; padding: 7px 8px; }
+.il-lightbox {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  z-index: 2000; display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.il-lightbox-content {
+  max-width: 80vw; max-height: 85vh; display: flex; flex-direction: column;
+  background: var(--bg-secondary); border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4); cursor: default;
+}
+.il-lightbox-content img { max-width: 80vw; max-height: calc(85vh - 48px); object-fit: contain; display: block; }
+.il-lightbox-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; background: var(--bg-secondary); border-top: 1px solid var(--border-light);
+}
+.il-lightbox-name { font-size: 13px; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.il-lightbox-close {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--bg-tertiary);
+  border: 1px solid var(--border-light); font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; color: var(--text-primary);
+  transition: all var(--transition);
+}
+.il-lightbox-close:hover { background: var(--red); color: #fff; border-color: var(--red); }
